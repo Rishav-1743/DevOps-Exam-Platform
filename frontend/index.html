@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Exam</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>DevOps Online Exam</h1>
+
+        <p class="subtitle">
+            Test your DevOps knowledge
+        </p>
+
+        <form action="/start" method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    required>
+            </div>
+
+            <button type="submit" class="btn">
+                Start Exam
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
