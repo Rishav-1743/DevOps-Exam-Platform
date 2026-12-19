@@ -18,7 +18,7 @@ pipeline {
 
                 withAWS(credentials: 'aws-terraform-creds') {
 
-                    dir('terraform') {
+                    dir('Terraform') {
 
                         sh 'terraform init'
 
@@ -32,7 +32,7 @@ pipeline {
 
             steps {
 
-                dir('terraform') {
+                dir('Terraform') {
 
                     sh 'terraform validate'
 
@@ -47,7 +47,7 @@ pipeline {
 
                 withAWS(credentials: 'aws-terraform-creds') {
 
-                    dir('terraform') {
+                    dir('Terraform') {
 
                         sh 'terraform plan'
 
@@ -63,7 +63,7 @@ pipeline {
 
                 withAWS(credentials: 'aws-terraform-creds') {
 
-                    dir('terraform') {
+                    dir('Terraform') {
 
                         sh 'terraform apply -auto-approve'
 
