@@ -1,52 +1,72 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: backend-deployment
   namespace: devops-exam
 
+
 spec:
+
   replicas: 2
+
 
   selector:
     matchLabels:
       app: backend
 
+
   template:
+
     metadata:
       labels:
         app: backend
 
+
     spec:
+
       containers:
-        - name: backend
-          image: 438424052758.dkr.ecr.us-east-1.amazonaws.com/devops-exam-backend:v4
-          ports:
-            - containerPort: 5000
-          env:
 
-            - name: DB_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: db-secret
-                  key: DB_HOST
+      - name: backend
+
+        image: 438424052758.dkr.ecr.us-east-1.amazonaws.com/devops-exam-backend:v4
 
 
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: db-secret
-                  key: DB_USER
+        ports:
+
+        - containerPort: 5000
 
 
-            - name: DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: db-secret
-                  key: DB_PASSWORD
+        env:
 
 
-            - name: DB_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: db-secret
-                  key: DB_NAME
+        # RDS endpoint
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-config
+              key: DB_HOST
+
+
+        # Database name
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-config
+              key: DB_NAME
+
+
+        # Username from Kubernetes Secret
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: DB_USER
+
+
+        # Password from Kubernetes Secret
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: DB_PASSWORD

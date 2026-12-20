@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: postgres-config
+  namespace: devops-exam
+
+data:
+
+  DB_HOST: "exam-platform-dev-postgres.cvuq2cy00mxb.ap-south-1.rds.amazonaws.com"
+
+  DB_NAME: "examdb"
