@@ -6,7 +6,6 @@
 *.tfstate.*
 
 # Terraform variable files
-*.tfvars
 *.tfvars.json
 
 # Terraform crash logs
